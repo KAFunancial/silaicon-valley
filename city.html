@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>SilAIcon Valley</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-city" content="2 1798153776">
+<meta name="app-city" content="2 1798154344">
 <link href="app.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16202f);--ink:light-dark(#14233a,#eef4fb);--soft:light-dark(#53627a,#a9b8cc);--line:light-dark(#dde5ee,#2c3a50);--tint:light-dark(#eef4fa,#1f2c40);--up:light-dark(#08794a,#4ade91);--dn:light-dark(#c62820,#ff8a80);--acc:#ff5a3c;--sea:#35b6dc}
@@ -979,9 +979,15 @@ function threatScenes(){beastA.length=0;for(const k in beasts)delete beasts[k];b
       am.instanceMatrix.needsUpdate=su.instanceMatrix.needsUpdate=true;chip.position.set(tip.x,tip.y+5,tip.z+1);chip.rotation.set(Math.sin(t)*.12,.25+Math.sin(t*.8)*.25,Math.sin(t*1.1)*.18);H.rotation.z=Math.sin(t*.7)*.05;H.position.y=Math.sin(t*1.1)*.8})}
   threatPanel();yachtScene(part)}
 function beastMove(t){for(const f of beastA)f(t)}
-/* name tags with the distance; they stay at the edge of the screen when the monster itself is outside it */
-function beastTags(){for(const k in beasts){const b=beasts[k],B=BEAST[k],p=proj(b.x,b.h+4,b.z);if(!p)continue;const n=B.n,v=threatNow()[k]+(mobile()?'%':'% of the way');cx.font='400 '+(mobile()?15:18)+'px "Lilita One",sans-serif';const w1=cx.measureText(n).width;cx.font='800 13px "Nunito Sans",sans-serif';const w2=cx.measureText(v).width,w=w1+w2+32,H=mobile()?28:32;
-    if(p[1]<-60||p[1]>H0+40||p[0]<-160||p[0]>W0+160)continue;const top=$('brand').getBoundingClientRect(),x=Math.max(beastTall&&k==='fed'&&top.right+w+8<W0-appIn[2]&&p[1]-H<top.bottom+8&&!document.body.classList.contains('panel')?top.right+4:4+appIn[0],Math.min(W0-appIn[2]-w-4,p[0]-w/2)),y=Math.max(x<top.right+4&&!(mobile()&&document.body.classList.contains('panel'))?top.bottom+8:appIn[1]+(mobile()&&x+w>W0-appIn[2]-108?62:4),p[1]-H);labels.push({t:'#'+k,x,y,w,h:H});cx.fillStyle=B.c;rr(x,y,w,H,9);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.font='400 '+(mobile()?15:18)+'px "Lilita One",sans-serif';cx.fillText(n,x+10,y+H/2+1);rr(x+w1+17,y+5,w2+10,H-10,6);cx.fill();cx.fillStyle=B.c;cx.font='800 13px "Nunito Sans",sans-serif';cx.fillText(v,x+w1+22,y+H/2+1)}}
+/* the distance is written in the water below each monster. The names above them stay hidden unless the viewer switches them on in the threats card, which shows them too */
+let bTags=store.get('btags',false);
+function beastTags(){const names=bTags||$('threat').classList.contains('on');if(names)for(const k in beasts)beastName(k)}
+/* a name stays at the edge of the screen when the monster itself is outside it */
+function beastName(k){const b=beasts[k],B=BEAST[k],p=proj(b.x,b.h+4,b.z);if(!p)return;const n=B.n;cx.font='400 '+(mobile()?15:18)+'px "Lilita One",sans-serif';const w=cx.measureText(n).width+20,H=mobile()?28:32;
+    if(p[1]<-60||p[1]>H0+40||p[0]<-160||p[0]>W0+160)return;const top=$('brand').getBoundingClientRect(),x=Math.max(beastTall&&k==='fed'&&top.right+w+8<W0-appIn[2]&&p[1]-H<top.bottom+8&&!document.body.classList.contains('panel')?top.right+4:4+appIn[0],Math.min(W0-appIn[2]-w-4,p[0]-w/2)),y=Math.max(x<top.right+4&&!(mobile()&&document.body.classList.contains('panel'))?top.bottom+8:appIn[1]+(mobile()&&x+w>W0-appIn[2]-108?62:4),p[1]-H);labels.push({t:'#'+k,x,y,w,h:H});cx.fillStyle=B.c;rr(x,y,w,H,9);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.fillText(n,x+10,y+H/2+1)}
+function beastWay(k){const b=beasts[k],R=k==='fed'?beastLay===1?16:27:25,p=proj(b.x+Math.sin(cam.yaw)*R,-1.5,b.z+Math.cos(cam.yaw)*R);if(!p)return;const v=threatNow()[k]+'% of the way',H=24;cx.font='800 13px "Nunito Sans",sans-serif';const w=cx.measureText(v).width+18,x=p[0]-w/2,y0=p[1]-4;if(x<4||x+w>W0-4||y0<4||y0+H>H0-4)return;
+    /* a little lower or higher if a button or a name is in the way */const y=[0,-6,6,-12,12,-18,18,-24,24,-30,-36,-42,-48,-54].map(d=>y0+d).find(y=>!BLOCKS().some(r=>x<r.right+4&&x+w+4>r.left&&y<r.bottom+4&&y+H+4>r.top)&&!labels.some(l=>x<l.x+l.w+3&&x+w+3>l.x&&y<l.y+l.h+3&&y+H+3>l.y));if(y==null)return;
+    labels.push({t:'#'+k,x,y,w,h:H,way:1});cx.fillStyle='#fff';rr(x,y,w,H,8);cx.fill();cx.lineWidth=2;cx.strokeStyle=BEAST[k].c;cx.stroke();cx.fillStyle=BEAST[k].c;cx.fillText(v,x+9,y+H/2+1)}
 function goThreat(k){sel=pick=null;links();hood='threat';press('threat');threatPanel();open('threat');if(!ren)return;const q=(k?[k]:['fed','wash']).map(k=>({...beasts[k],h:beasts[k].h+16}));
   const o=q.length>1?0:.62;fitFilter([...q,beastTall?{x:0,z:q[0].z*o,h:60}:{x:q[0].x*o,z:0,h:60}],k?.42:.6,beastTall?(k==='fed'?.5:k?.25:.1)+(beastLay===2?(k==='fed'?.75:k?.6:1.15):0):null);hood='threat';press('threat');$('threat').scrollTop=k==='wash'?$('kraken').offsetTop-$('threat').firstElementChild.offsetHeight:0;kick()}
 function threatPanel(){const N=threatNow(),old=eraI>=0,bar=(v,c)=>`<div class="meter"><i style="width:${v}%;background:${c}"></i></div>`,all=[['Last year',3],['Last month',2],['Last week',1],['Now',0]],
@@ -993,7 +999,10 @@ function threatPanel(){const N=threatNow(),old=eraI>=0,bar=(v,c)=>`<div class="m
    ${old?'':`<p style="margin-top:10px">Closer than the Rate Shark, but smaller. A ban on selling top AI chips to China would hurt chip makers, while most AI spending in this city is by US companies.</p>`}
    <p style="margin-top:10px">${E(N.wt)} <a href="${E(N.wu)}" target="_blank" rel="noopener">Source, ${day(N.wd)}</a></p><h3 style="margin-top:14px">Its five steps to shore</h3>${STEPS.map((s,i)=>`<div class="link"><i style="background:${i<N.s?'#7b2a8c':'var(--line)'}"></i><span style="font-weight:${i===N.s-1?800:400}">${i+1}. ${s}${i===N.s-1?(old?' (that day)':' (now)'):''}</span></div>`).join('')}</section>
   ${old?'':`<section><h3 style="font-size:20px">Why Jensen Huang is not out there</h3><p>He is the biggest one-day shock. Nvidia had its best day since 2003 on Nov 23, when its board brought him back as CEO. But that kind of risk comes without warning, and no number tracks it, so any distance would be made up.</p><p style="margin-top:7px;font-size:15px"><a href="https://finance.yahoo.com/technology/article/nvidia-stock-has-best-day-since-may-2003-gaining-nearly-1t-in-market-cap-after-jensen-huang-is-reinstated-as-ceo-212735744.html" target="_blank" rel="noopener">Read the story</a></p></section>`}
+  <section><h3>Name tags</h3><button class="loop" id="btag" aria-pressed="${bTags}"><b>Show names on the map</b><small>${bTags?'On':'Off'}</small></button></section>
   <p class="sub">Size shows how much damage each could do, in Claude’s view. Distance shows how near it is by the measures above. Neither is a forecast.</p>`}
+
+$('trows').addEventListener('click',e=>{if(!e.target.closest('#btag'))return;bTags=!bTags;store.set('btags',bTags);const y=$('threat').scrollTop;threatPanel();$('threat').scrollTop=y;kick()});
 
 /* ---------- Investor Beach: the marina acts out the mood in the news ---------- */
 const MOODS=[
@@ -1385,7 +1394,7 @@ const pv=new T3.Vector3();
 function proj(x,y,z){pv.set(x,y,z).project(camera);return pv.z>1?null:[(pv.x+1)/2*W0,(1-pv.y)/2*H0]}
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 const signs2={},sign=e=>signs2[e]||(signs2[e]=[...EFFECT[e].i.matchAll(/ d="([^"]+)"/g)].reduce((p,m)=>(p.addPath(new Path2D(m[1])),p),new Path2D()));
-function drawLabels(){drawNames();if(!newsOn()&&!solo&&!sel&&!$('threat').classList.contains('on'))yachtTags()}
+function drawLabels(){drawNames();if(newsOn()||solo||sel)return;if(!$('yacht').classList.contains('on'))for(const k in beasts)beastWay(k);if(!$('threat').classList.contains('on'))yachtTags()}
 function drawNames(){cx.clearRect(0,0,W0,H0);labels=[];xSnow(T);const free=(x,y,w,h)=>!labels.some(l=>x<l.x+l.w+3&&x+w+3>l.x&&y<l.y+l.h+3&&y+h+3>l.y);
   const far=!newsOn()&&!solo&&cam.d*(mobile()&&innerHeight>innerWidth?.6:1)>(focus?1e9:270);cx.textBaseline='middle';if(!newsOn()&&!solo&&!sel){if(!$('yacht').classList.contains('on'))beastTags()}if($('threat').classList.contains('on')||$('yacht').classList.contains('on'))return;
   if(far){if(!sectors)return;const spot=k=>proj(hoodAt[k].x,k==='cap'?84:k==='beach'?13:30,hoodAt[k].z),Q=Object.entries(HOODS).map(([k,h])=>[k,h,spot(k)]);/* on phones from the bottom up, so a name that has to move goes up and stays near its place */if(beastTall)Q.sort((a,b)=>(b[2]?.[1]||0)-(a[2]?.[1]||0));for(const[k,h,p]of Q){if(!p)continue;cx.font='400 '+(beastLay===2?14:mobile()?15:19)+'px "Lilita One",sans-serif';const w=cx.measureText(h.name).width+20,H=beastLay===2?25:mobile()?28:34;let x=Math.max(4+appIn[0],Math.min(W0-appIn[2]-w-4,p[0]-w/2)),y=p[1]-H/2;if(beastLay===2){/* little height: the nearest free spot, sideways too, clear of the title, the menu and the bottom row */const x0=x,y0=y;let c=1e9;for(let i=-240;i<=240;i+=12)for(let j=-105;j<=105;j+=5){const u=x0+i,v=y0+j,q=i*i*.5+j*j;if(q<c&&u>=4+appIn[0]&&u+w<=W0-appIn[2]-4&&v>=5+appIn[1]&&v+H<=H0-appIn[3]-58&&!(v<86+appIn[1]&&u<216+appIn[0])&&!(v<56+appIn[1]&&u+w>W0-appIn[2]-112)&&free(u,v,w,H)){c=q;x=u;y=v}}}
