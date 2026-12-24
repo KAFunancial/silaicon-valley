@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>SilAIcon Valley</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-city" content="2 1798134339">
+<meta name="app-city" content="2 1798135350">
 <link href="app.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16202f);--ink:light-dark(#14233a,#eef4fb);--soft:light-dark(#53627a,#a9b8cc);--line:light-dark(#dde5ee,#2c3a50);--tint:light-dark(#eef4fa,#1f2c40);--up:light-dark(#08794a,#4ade91);--dn:light-dark(#c62820,#ff8a80);--acc:#ff5a3c;--sea:#35b6dc}
@@ -1173,8 +1173,8 @@ function visit(t){const d=by[t];if(!d)return;if(newsOn()&&!shows(t)){newsF=null;
   sel=t;pick=null;card(d);open('card');links();const a=places[t];if(a){to.y=(a.h+(a.up||0))*.45;to.d=Math.max(side()?150:mobile()?innerHeight<500?195:165:135,(a.h+(a.up||0))*(side()?3.2:mobile()?2.4/(1-sheet()):3.1));to.pitch=.86;to.yaw=clearView(t);
   /* keep the building in the part of the screen the card leaves free */
   const s=Math.sin(to.yaw),c=Math.cos(to.yaw);if(side())beside(a.x,a.z);else if(mobile()){const k=to.d*.215*low();to.x=a.x+s*k;to.z=a.z+c*k}else{const k=to.d*.065;to.x=a.x+c*k*1.6*panelW()/400;to.z=a.z-s*k*1.6*panelW()/400}if(solo)fitFilter()}kick()}
-/* which money routes are in focus: a company's own, or the ones picked in the money panel */
-function links(){if(!ringM)return;if(!sel&&!by[solo])kind=null;focus=sel?tiesOf(sel):setOf(pick)||routesOf(solo);focusSet=focus&&new Set(focus);ringM.visible=!!sel&&places[sel].hood!=='cap';if(ringM.visible)ringM.position.set(places[sel].x,.5,places[sel].z);drawRoutes(focus)}
+/* which money routes are in focus: a company's own, the ones picked in the money panel, or with a news filter the ones between two companies that are left */
+function links(){if(!ringM)return;if(!sel&&!by[solo])kind=null;focus=sel?tiesOf(sel):setOf(pick)||routesOf(solo)||(newsOn()?FLOWS.map((f,i)=>i).filter(i=>live(i)&&shows(FLOWS[i][0])&&shows(FLOWS[i][1])):null);focusSet=focus&&new Set(focus);ringM.visible=!!sel&&places[sel].hood!=='cap';if(ringM.visible)ringM.position.set(places[sel].x,.5,places[sel].z);drawRoutes(focus)}
 function frameOn(set){if(set.some(i=>ways[i]))frameAt(set.flatMap(i=>ways[i]?.p||[]))}
 function frameAt(q){const X=q.map(p=>p[0]),Z=q.map(p=>p[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Z),e=Math.max(...Z),as=innerWidth/innerHeight;to.yaw=as<1?.32:side()?1.25:.62;to.pitch=1;to.y=8;const cs=Math.cos(to.yaw),sn=Math.sin(to.yaw),wd=(b-a)*cs+(e-c)*sn+20,ht=(b-a)*sn+(e-c)*cs+45;to.d=side()?Math.max(230,wd/((innerWidth-panelW())/innerHeight)*2.2,ht*2.1):mobile()?Math.max(300,wd/as*2.3,ht*1.56/(1-sheet())):Math.max(230,Math.max(b-a,e-c)*2.15);lim();const s=Math.sin(to.yaw),k=Math.cos(to.yaw);to.x=(a+b)/2;to.z=(c+e)/2;if(side())beside(to.x,to.z);else if(mobile()){to.x+=s*to.d*.19*low();to.z+=k*to.d*.19*low()}else{to.x+=k*to.d*.1*panelW()/400;to.z-=s*to.d*.1*panelW()/400}kick()}
 function setNight(n){night=n;const g=glowM.geometry;g.setAttribute('color',n?nightC:dayC);const s=n?(eraI<0?'#101c3c':'#2b1f33'):eraI<0?'#a9e4f7':'#f7dfb6';scene.background=new T3.Color(s);scene.fog=new T3.Fog(s,1000,1750);document.documentElement.style.setProperty('--sea',s);
@@ -1204,7 +1204,7 @@ function drawLabels(){cx.clearRect(0,0,W0,H0);labels=[];xSnow(T);const free=(x,y
   if(far){if(!sectors)return;const spot=k=>proj(hoodAt[k].x,k==='cap'?84:k==='beach'?13:30,hoodAt[k].z),Q=Object.entries(HOODS).map(([k,h])=>[k,h,spot(k)]);/* on phones from the bottom up, so a name that has to move goes up and stays near its place */if(beastTall)Q.sort((a,b)=>(b[2]?.[1]||0)-(a[2]?.[1]||0));for(const[k,h,p]of Q){if(!p)continue;cx.font='400 '+(beastLay===2?14:mobile()?15:19)+'px "Lilita One",sans-serif';const w=cx.measureText(h.name).width+20,H=beastLay===2?25:mobile()?28:34;let x=Math.max(4+appIn[0],Math.min(W0-appIn[2]-w-4,p[0]-w/2)),y=p[1]-H/2;if(beastLay===2){/* little height: the nearest free spot, sideways too, clear of the title, the menu and the bottom row */const x0=x,y0=y;let c=1e9;for(let i=-90;i<=90;i+=15)for(let j=-84;j<=84;j+=7){const u=x0+i,v=y0+j,q=i*i*.5+j*j;if(q<c&&u>=4+appIn[0]&&u+w<=W0-appIn[2]-4&&v>=5+appIn[1]&&v+H<=H0-appIn[3]-58&&!(v<86+appIn[1]&&u<216+appIn[0])&&!(v<56+appIn[1]&&u+w>W0-appIn[2]-112)&&free(u,v,w,H)){c=q;x=u;y=v}}}
       else for(let n=0;n<(beastTall?20:8)&&!free(x,y,w,H);n++)y+=beastTall?-5:8;
       labels.push({t:'#'+k,x,y,w,h:H});cx.fillStyle=h.c;rr(x,y,w,H,9);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.fillText(h.name,x+10,y+H/2+1)}return}
-  const near=focus?new Set([...(sel?[sel]:[]),...focus.flatMap(i=>FLOWS[i].slice(0,2))]):null;
+  const near=focus&&(sel||!newsOn())?new Set([...(sel?[sel]:[]),...focus.flatMap(i=>FLOWS[i].slice(0,2))]):null;
   const L=DATA.filter(d=>near?near.has(d.t):shows(d.t)).sort((a,b)=>(b.t===sel)-(a.t===sel)||(b.d===hood)-(a.d===hood)||b.av-a.av);
   for(const d of L){const a=places[d.t],p=proj(a.x,shows(d.t)?a.h+2+(a.up||0):4,a.z);if(!p||p[0]<-40||p[0]>W0+40||p[1]<-20||p[1]>H0+20)continue;const s=d.t==='OPENAI'||d.t==='MISTRAL'||d.t.endsWith('.KS')?d.s||d.n:board(d)[0],e=!d.gone&&!d.uc&&d.news?.e,vt=d.gone?'Closed':d.uc?'Not listed yet':'';
     cx.font='800 13px "Nunito Sans",sans-serif';const w1=cx.measureText(s).width,w2=e?9:cx.measureText(vt).width,w=w1+(e||vt?w2+27:16),H=26;let x=p[0]-w/2,y=p[1]-H;if(!free(x,y,w,H)){if(d.t!==sel&&free(x,y-22,w,H))y-=22;else if(d.t!==sel)continue}
