@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>SilAIcon Valley</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-city" content="2 1798134260">
+<meta name="app-city" content="2 1798134339">
 <link href="app.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16202f);--ink:light-dark(#14233a,#eef4fb);--soft:light-dark(#53627a,#a9b8cc);--line:light-dark(#dde5ee,#2c3a50);--tint:light-dark(#eef4fa,#1f2c40);--up:light-dark(#08794a,#4ade91);--dn:light-dark(#c62820,#ff8a80);--acc:#ff5a3c;--sea:#35b6dc}
@@ -897,7 +897,7 @@ function flatten(){if(!solidM)return;const P=solidM.geometry.attributes,G=glowM.
 
 /* ---------- threats: two monsters wade toward the city, and their distance comes from real numbers ----------
    THREATS[0] is now, then one entry per rewind date. fed and wash run from 0, on the horizon, to 100, on the shore. */
-const BEAST={fed:{n:'Rate Shark',r:'the Fed',c:'#b3261e',far:-262,near:-118,z:58,h:84,ry:Math.PI/2,tall:{far:-212,near:-150,x:40,ry:.05}},wash:{n:'Kraken',r:'Washington',c:'#7b2a8c',far:252,near:128,z:8,h:46,ry:-.3,tall:{far:212,near:160,x:-34,ry:.1}}},beasts={},beastA=[];if(TH?.tall)BEAST.fed.h=93;
+const BEAST={fed:{n:'Rate Shark',r:'the Fed',c:'#b3261e',far:-262,near:-118,z:58,h:84,ry:Math.PI/2,tall:{far:-212,near:-150,x:40,ry:.05}},wash:{n:'Congressional Kraken',r:'Washington',c:'#7b2a8c',far:252,near:128,z:8,h:46,ry:-.3,tall:{far:212,near:160,x:-34,ry:.1}}},beasts={},beastA=[];if(TH?.tall)BEAST.fed.h=93;
 /* on a phone they come from the north and the south, so the long side of the screen shows the city between them */
 const tall=()=>mobile()&&(innerWidth<560||innerHeight>innerWidth);let beastG=null,beastTall=false,beastLay=0,layoutWas='';
 /* 0 computer, 1 upright phone, 2 phone held sideways: there the city is seen from the east, so north is right and south is left */
@@ -960,7 +960,7 @@ function threatPanel(){const N=threatNow(),old=eraI>=0,bar=(v,c)=>`<div class="m
   $('trows').innerHTML=`<section style="border:0;padding-top:4px"><h3 style="font-size:20px">The Rate Shark is the Fed</h3><p>${N.fed}% of the way to shore${old?' on '+day(eraDate):''}</p>${bar(N.fed,'#b3261e')}${trend('fed')}
    ${old?'':`<p style="margin-top:10px">My pick for the biggest threat. AI is built more and more with borrowed money, so its fuel is cheap credit, and the Fed sets the price. It raised rates to a top of 4.25% on Dec 9, and officials expect about 4.6% by the end of 2027.</p><p style="margin-top:8px;font-size:15px"><a href="https://finance.yahoo.com/technology/ai/articles/socgen-warns-fed-could-derail-113716279.html" target="_blank" rel="noopener">Societe Generale says the same</a>, and <a href="https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/" target="_blank" rel="noopener">AI bond sales have already slowed</a>.</p>`}
    <h3 style="margin-top:14px">What moves it</h3>${gauge('Fed rate, change in six months',sg(N.chg)+' pts',`Top of the range is ${N.rate.toFixed(2)}%`,N.q[0])}${gauge('10-year Treasury yield',N.y10.toFixed(2)+'%','What long loans are priced from',N.q[1])}<small style="margin-top:8px">Its distance is the average of the two scores. Data from the Federal Reserve, up to ${day(N.fd)}.</small></section>
-  <section id="kraken"><h3 style="font-size:20px">The Kraken is Washington</h3><p>${N.wash}% of the way to shore${old?' on '+day(eraDate):''}</p>${bar(N.wash,'#7b2a8c')}${trend('wash')}
+  <section id="kraken"><h3 style="font-size:20px">The Congressional Kraken is Washington</h3><p>${N.wash}% of the way to shore${old?' on '+day(eraDate):''}</p>${bar(N.wash,'#7b2a8c')}${trend('wash')}
    ${old?'':`<p style="margin-top:10px">Closer than the Rate Shark, but smaller. A ban on selling top AI chips to China would hurt chip makers, while most AI spending in this city is by US companies.</p>`}
    <p style="margin-top:10px">${E(N.wt)} <a href="${E(N.wu)}" target="_blank" rel="noopener">Source, ${day(N.wd)}</a></p><h3 style="margin-top:14px">Its five steps to shore</h3>${STEPS.map((s,i)=>`<div class="link"><i style="background:${i<N.s?'#7b2a8c':'var(--line)'}"></i><span style="font-weight:${i===N.s-1?800:400}">${i+1}. ${s}${i===N.s-1?(old?' (that day)':' (now)'):''}</span></div>`).join('')}</section>
   ${old?'':`<section><h3 style="font-size:20px">Why Jensen Huang is not out there</h3><p>He is the biggest one-day shock. Nvidia had its best day since 2003 on Nov 23, when its board brought him back as CEO. But that kind of risk comes without warning, and no number tracks it, so any distance would be made up.</p><p style="margin-top:7px;font-size:15px"><a href="https://finance.yahoo.com/technology/article/nvidia-stock-has-best-day-since-may-2003-gaining-nearly-1t-in-market-cap-after-jensen-huang-is-reinstated-as-ceo-212735744.html" target="_blank" rel="noopener">Read the story</a></p></section>`}
