@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>SilAIcon Valley</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-city" content="2 1798153701">
+<meta name="app-city" content="2 1798153776">
 <link href="app.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16202f);--ink:light-dark(#14233a,#eef4fb);--soft:light-dark(#53627a,#a9b8cc);--line:light-dark(#dde5ee,#2c3a50);--tint:light-dark(#eef4fa,#1f2c40);--up:light-dark(#08794a,#4ade91);--dn:light-dark(#c62820,#ff8a80);--acc:#ff5a3c;--sea:#35b6dc}
@@ -1272,7 +1272,7 @@ function yachtPanel(){const L=lostNow(),top=FLEET.top.filter(owner),O=yFocus&&ow
   ${L.length?`<section><h3>Lost at sea</h3>${L.map(l=>`<div class="yo"><span><b>${E(owner(l.k).n)}</b><small>Dropped out on ${day(l.d)}. ${l.days<FIRE_DAYS?'On fire':'Sunk'}.</small></span><button class="yb" data-y="${l.k}">Show</button></div>`).join('')}</section>`:''}
   <section><h3>Close behind</h3>${YACHT.filter(y=>!top.includes(y.hull)).slice(0,3).map(y=>row(y,0,0)).join('')}</section>
   <section><h3>Name tags</h3><button class="loop" id="ytag" aria-pressed="${yTags}"><b>Show names on the map</b><small>${yTags?'On':'Off'}</small></button></section>
-  <section><h3>The rules</h3><p>The top two cruise and the next three are docked at Investor Beach. A larger fortune means a larger yacht: the volume follows the wealth, so eight times the wealth is twice the length. Whoever drops out of the top five leaves a yacht that burns at sea for a week and then sinks. Because these are estimates, a newcomer needs to be at least 5% ahead of number 5 to take the place.</p></section>
+  <section><h3>The rules</h3><p>The top two cruise and the next three are docked at Investor Beach. A higher place means a larger yacht. Whoever drops out of the top five leaves a yacht that burns at sea for a week and then sinks. Because these are estimates, a newcomer needs to be at least 5% ahead of number 5 to take the place.</p></section>
   <p class="sub">The list covers people with large known stakes in this city’s companies, held directly or through a company they run. Stakes are rounded, debts are not counted, and the AI shares are partly Claude’s estimates. The boats are made up.</p>`}
 $('yrows').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)goYacht(b.dataset.y);if(e.target.closest('#ytag')){yTags=!yTags;store.set('ytags',yTags);const y=$('yacht').scrollTop;yachtPanel();$('yacht').scrollTop=y;kick()}});
 
