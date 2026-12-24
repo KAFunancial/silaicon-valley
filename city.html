@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>SilAIcon Valley</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-city" content="2 1798137186">
+<meta name="app-city" content="2 1798138562">
 <link href="app.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16202f);--ink:light-dark(#14233a,#eef4fb);--soft:light-dark(#53627a,#a9b8cc);--line:light-dark(#dde5ee,#2c3a50);--tint:light-dark(#eef4fa,#1f2c40);--up:light-dark(#08794a,#4ade91);--dn:light-dark(#c62820,#ff8a80);--acc:#ff5a3c;--sea:#35b6dc}
@@ -1358,7 +1358,7 @@ const SND=(()=>{let A,out,mus,fx,wet,hiss,timer,step=0,next=0,scene='',motif=[],
     if(w.panel&&!n.panel||w.wheel&&!n.wheel)return play('shut');
     if(el?.closest('#star'))return play('on');
     if(el?.closest('button,select,summary,a,g[data-h],[role=button]'))play('tap')}
-  function wake(){if(mode===2)return;if(!A){build(new(self.AudioContext||self.webkitAudioContext)({latencyHint:'interactive'}));was={...look(),panel:was.panel??'',sel:was.sel??null,beach:was.beach??-1}}
+  function wake(){if(mode===2)return;if(!A){build(new(self.AudioContext||self.webkitAudioContext)({latencyHint:'playback'/* not 'interactive': Android's screen recorder can't pick up its fast, direct sound path */}));was={...look(),panel:was.panel??'',sel:was.sel??null,beach:was.beach??-1}}
     if(A.state==='suspended'&&!document.hidden)A.resume();if(!timer)timer=setInterval(tick,100)}
   function setMode(m){mode=m;store.set('sound',m);if(m===2){A?.suspend();clearInterval(timer);timer=0}else{wake();mus.gain.setTargetAtTime(m?0:.5,A.currentTime,.25)}
     face();toast(['Music and sounds are on','Music is off, sounds are on','Sound is off'][m]);if(m<2)setTimeout(()=>play('on'),80)}
@@ -1375,6 +1375,7 @@ const SND=(()=>{let A,out,mus,fx,wet,hiss,timer,step=0,next=0,scene='',motif=[],
     /* for tests: renders one effect, or the music of a scene, without a speaker */
     async render(k,secs){const keep=[A,out,mus,fx,wet,hiss,scene,step,mode];mode=0;const o=new OfflineAudioContext(1,44100*secs,44100);build(o);if(FX[k])FX[k](.02);else{scene=k.replace('music','');let t=.05,s=0;while(t<secs){beat(t,s++);t+=30/tempo()}}
       const p=o.startRendering();[A,out,mus,fx,wet,hiss,scene,step,mode]=keep;return(await p).getChannelData(0)}}})();
+
 self.__city={snd:SND,hol:()=>HOL,holidayOn,at:t=>{T=t;kick()},setBox,frac,proj,goThreat,beasts,focus:()=>(focus||[]).map(i=>FLOWS[i]),setFilter,setDays,days:()=>[...dayF],setSolo,shows,to,cam,visit,goHood,setNight,close,hit,labels:()=>labels,goEra,era:()=>eraDate,data:()=>DATA,setBeach,ways:()=>ways,fleet:()=>fleet,pick:k=>{sel=null;pick=k;moneyMarks();links();open('money');frameOn(setOf(k))},places,tris:()=>ren.info.render};
 const go=()=>{try{start()}catch(e){console.error(e);ren=null;$('loadp').textContent='';$('load').remove();$('listb').click();$('rows').insertAdjacentHTML('beforebegin','<p style="padding:10px 0">The 3D city could not start on this device. Every company is still here.</p>')}};
 Promise.race([document.fonts?.load('56px "Lilita One"')??0,new Promise(r=>setTimeout(r,2500))]).then(go,go);
